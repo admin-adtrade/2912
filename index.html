@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>adtrade.in: ads on product packaging</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+.lg em{font-style:normal;color:#0E7A4F}header .lg em,footer .lg em{color:#3ECF8E}
+:root{color-scheme:light;--bg:#F7F2E8;--ink:#1E2B25;--mut:#4F5C55;--acc:#A8440F;--card:#EBDDC2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column}footer{margin-top:auto}body>section{width:100%}
+.w{max-width:1060px;margin:0 auto;padding-left:20px;padding-right:20px}
+section{padding-top:44px;padding-bottom:44px;scroll-margin-top:10px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 16px}
+h2{font-size:clamp(25px,4vw,34px);line-height:1.2;margin:0 0 8px}
+h3{margin:0 0 6px;font-size:19px}
+p{margin:0 0 12px;color:var(--mut)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:22px}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:22px;align-items:start}
+.two>*{min-width:0}
+.card{background:var(--card);border-radius:14px;padding:20px}
+.btn{display:inline-block;border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:9px;padding:11px 18px;font:600 15px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #B9AA8B;border-radius:8px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+small{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{background:#0F243D;color:#fff}
+header .w{max-width:none;padding:10px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px}
+header .mail{font-size:14px}
+header h1{margin:0;font-weight:600}header svg{display:block;width:100%}header svg text{fill:#fff}header tspan{fill:#3ECF8E}header .en svg{height:46px}header h1 svg{height:20px;font-size:55px}header .brand{width:min(440px,46vw)}header .w{--logo:56px;align-items:stretch!important;padding:7px 20px 6px}header .side{justify-content:space-between}header .en{line-height:0!important;margin-bottom:3px}header .mail{line-height:1.2}header .btn{line-height:1.2}
+header .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+header .acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+header .btn{font-size:13px;padding:7px 12px;background:#3ECF8E;border-color:#3ECF8E;color:#0F243D}
+header .btn.alt{background:transparent;color:#fff}
+header em{font-style:normal;color:#3ECF8E}
+header .en{font:800 200px/1 system-ui,sans-serif}
+@media(max-width:600px){header .w{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;padding:10px 10px}header .brand{width:100%}header .en svg{height:40px}header h1 svg{height:18px}header .side{display:contents}header .mail{display:none!important}header .acts{margin-top:8px}header .btn{padding:7px 8px}header .mail{align-self:start}}
+</style>
+<header><div class="w"><div class="brand"><div class="en"><svg viewBox="0 0 1000 164" preserveAspectRatio="none" role="img" aria-label="adtrade.in"><text x="0" y="156" textLength="1000" lengthAdjust="spacingAndGlyphs">ad<tspan>trade</tspan>.in</text></svg></div><h1><svg viewBox="0 0 1000 72" preserveAspectRatio="none" role="img" aria-label="An ad network for brand’s packaging."><text x="0" y="55" textLength="1000" lengthAdjust="spacingAndGlyphs">An ad network for brand’s packaging.</text></svg></h1></div><div class="side"><div class="mail">support@<span class="lg">ad<em>trade</em>.in</span></div><div class="acts"><a class="btn" href="#join" data-tab="adv">I want to advertise</a> <a class="btn alt" href="#join" data-tab="brand">I have packaging</a></div></div></div></header>
+
+<style>
+#slider{flex:1;width:100%;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(230px,1fr);gap:10px;padding:10px}
+.box{position:relative;overflow:hidden;background:#fff;border-radius:12px;min-width:0}
+.run{display:flex;height:100%;transition:transform .6s}
+.run figure{flex:0 0 100%;position:relative;margin:0}
+.run img{position:absolute;left:0;top:8px;width:100%;height:calc(100% - 44px);object-fit:contain}
+.run figcaption{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-weight:600}
+.box button{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:rgba(15,36,61,.75);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.box .pv{left:8px}.box .nx{right:8px}
+@media(max-width:600px){#slider{grid-template-columns:1fr;grid-auto-rows:auto;gap:10px;padding:10px}.run img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9}.run figcaption{position:static;padding:6px 8px}.box button{top:calc((100% - 34px)/2);width:32px;height:32px}.box .pv{left:6px}.box .nx{right:6px}.acts{display:flex;width:100%}.acts a{flex:1;text-align:center;justify-content:center}}
+</style>
+<main id="slider" aria-label="Examples of ads on packaging"></main>
+
+<style>
+.tabs{display:flex;gap:8px;margin:16px 0}
+#msg{margin-top:12px;min-height:200px}
+</style>
+<section class="w" id="join" hidden>
+<div id="box">
+<div class="tabs"><button class="btn" id="tb" aria-pressed="true">Packaging brand</button><button class="btn alt" id="ta" aria-pressed="false">Advertiser</button></div>
+<div class="two">
+<form id="f">
+<label for="nm">Your name</label><input id="nm" required>
+<label for="mob">Mobile number</label><input id="mob" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" pattern="(\+91[ \-]?)?[6-9][0-9]{4}[ ]?[0-9]{5}" title="10-digit mobile number" required>
+<label for="co">Company or brand</label><input id="co" required>
+<label for="em">Your email</label><input id="em" type="email" required>
+<label for="ci">City</label><input id="ci" required>
+<label for="ca">Product category</label><input id="ca" required>
+<label for="n" id="nl"></label><input id="n" type="number" min="1" required>
+<label for="note">Note (optional)</label><textarea id="note" rows="4"></textarea>
+<label class="agree"><input type="checkbox" id="agree" required> <span>I agree to the <a href="#privacy" data-open="privacy">Privacy Policy</a> and <a href="#terms" data-open="terms">Terms</a>, and to adtrade.in using my details to contact me.</span></label>
+<p style="margin-top:16px"><button class="btn" type="submit">Send</button></p>
+</form>
+<div id="out" hidden>
+<label for="msg">Your message</label><textarea id="msg" readonly></textarea>
+<p style="margin-top:12px"><button class="btn alt" id="cp" type="button">Copy message</button> <a class="btn" id="ml">Open email again</a></p>
+<p id="said" aria-live="polite"></p>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="background:#0F243D;padding:22px 0"><div class="w" style="color:#fff;font-size:14px">© 2026 <span class="lg">ad<em>trade</em>.in</span>. All rights reserved. · <a href="#privacy" data-open="privacy">Privacy Policy</a> · <a href="#terms" data-open="terms">Terms</a></div></footer>
+
+<style>
+.agree{display:flex;gap:8px;align-items:flex-start;font-weight:400}.agree input{width:auto;margin-top:4px}.agree a{color:var(--ink)}
+footer a{color:#fff}
+dialog{width:min(640px,92vw);max-height:85vh;border:0;border-radius:14px;padding:24px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(15,36,61,.6)}
+dialog h3{margin-top:16px;font-size:17px}
+</style>
+<dialog id="privacy" aria-labelledby="ph">
+<h2 id="ph">Privacy Policy</h2>
+<p><small>Last updated: 28 December 2026</small></p>
+<h3>What we collect</h3><p>Your name, mobile number, email, company or brand, city, product category, number of packs, and any note you write. You send these to us by email.</p>
+<h3>Why we use it</h3><p>To contact you about joining our network and to plan a campaign you ask about. We do not sell your details.</p>
+<h3>Who sees it</h3><p>Our team and the service providers that run our email and website. We share your details with a brand or advertiser only after you agree. We may disclose them if the law requires it.</p>
+<h3>How long we keep it</h3><p>Only as long as needed for your request and any campaign, or as the law requires.</p>
+<h3>Your choices</h3><p>Email support@adtrade.in to see, correct or delete your details, or to withdraw your consent. We will reply to requests and complaints. You may also complain to the Data Protection Board of India, as the data protection law provides.</p>
+<h3>Children</h3><p>This service is for people aged 18 or older.</p>
+<form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+<dialog id="terms" aria-labelledby="th">
+<h2 id="th">Terms of Use</h2>
+<p><small>Last updated: 28 December 2026</small></p>
+<h3>Our service</h3><p>adtrade.in connects packaging brands with advertisers who want to place ads on product packaging.</p>
+<h3>Requests</h3><p>Sending a request does not create a booking or a contract. A campaign starts only after a written agreement on price, quantity, timing and payment.</p>
+<h3>Your information</h3><p>Give true details and only submit what you have the right to share.</p>
+<h3>Ads</h3><p>Ads must be lawful, honest and free to use. They must not cover details that the law requires on a pack. Both sides approve each ad before printing. adtrade.in may refuse an ad.</p>
+<h3>Pictures</h3><p>Pictures on this website are illustrations with sample brands.</p>
+<h3>Law and contact</h3><p>These terms follow the laws of India. Questions: support@adtrade.in.</p>
+<form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+let brand=true;
+document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.dataset.open).showModal()}));
+function openForm(){$('join').hidden=false;setTimeout(()=>$('join').scrollIntoView(),0)}
+function tab(b){brand=b;$('tb').className='btn'+(b?'':' alt');$('ta').className='btn'+(b?' alt':'');$('tb').setAttribute('aria-pressed',b);$('ta').setAttribute('aria-pressed',!b);$('nl').textContent=b?'Packs you ship each month':'Packs you want your ad on';$('out').hidden=true}
+$('tb').onclick=()=>tab(true);$('ta').onclick=()=>tab(false);tab(true);
+document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>{tab(a.dataset.tab==='brand');openForm()}));
+$('f').onsubmit=e=>{e.preventDefault();const who=brand?'Packaging brand':'Advertiser';
+$('msg').value=`Hello adtrade.in,\n\nI want to join your network.\n\nType: ${who}\nName: ${$('nm').value}\nMobile: ${$('mob').value}\nCompany: ${$('co').value}\nEmail: ${$('em').value}\nCity: ${$('ci').value}\nProduct category: ${$('ca').value}\n${$('nl').textContent}: ${$('n').value}\nNote: ${$('note').value}\n`;
+$('ml').href='mailto:support@adtrade.in?subject='+encodeURIComponent('Network request: '+$('co').value)+'&body='+encodeURIComponent($('msg').value);
+$('out').hidden=false;$('ml').click()};
+$('ml').onclick=()=>{$('said').textContent='Press Send in your email app. Our team will contact you shortly after we receive it. If no email app opened, copy the message and email it to support@adtrade.in.'};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('said').textContent='Copied. Paste it into an email to support@adtrade.in.'}catch{$('msg').select();$('said').textContent='Select the text above and copy it.'}};
+const S=[[["biscuit","Biscuit pack"],["milk","Milk pouch"],["parcel","Delivery parcel"],["passbook","Bank passbook"],["toll","Toll receipt"],["noodles","Noodles box"],["atta","Flour pack"],["water","Water bottle"],["conditioner","Conditioner bottle"],["compact","Compact powder box"],["chips","Chips packet"],["lipstick","Lipstick box"],["cosmetic-3","Foundation box"],["ice-cream","Ice cream tub"],["salt","Salt pack"],["sanitizer","Hand sanitizer"],["insecticide","Crop spray bottle"],["panch-phoron","Spice pouch"],["hand-wash","Hand wash bottle"],["ors-2","ORS sachet"]],[["snack","Snack packet"],["detergent","Detergent pack"],["pharmacy","Pharmacy bag"],["debit-card","Debit card"],["bread","Bread pack"],["bus-ticket","Bus ticket"],["detergent-3","Detergent bag"],["energy-can","Energy drink can"],["foundation","Foundation box"],["water-2","Water bottle"],["lipstick-2","Lipstick box"],["shampoo-2","Shampoo refill pouch"],["parcel-2","Delivery parcel"],["cola","Cold drink bottle"],["masala","Masala pouch"],["ors","ORS sachet"],["haldi","Turmeric pouch"],["insecticide-2","Crop spray can"],["baby-powder","Baby powder box"]],[["tea","Tea packet"],["grocery-bag","Grocery delivery bag"],["cheque-book","Cheque book"],["train-ticket","Train ticket"],["report-envelope","Test report envelope"],["fuel-receipt","Fuel receipt"],["tea-cup","Tea cup sleeve"],["seeds","Seed packet"],["shampoo","Shampoo bottle"],["energy-can-2","Energy drink can"],["shopping-bag","Shopping bag"],["palette","Eyeshadow palette"],["energy-can-3","Energy drink can"],["crop-tonic","Crop tonic bottle"],["cone","Ice cream cone"],["lozenges","Lozenge pouch"],["garam-masala","Garam masala pouch"],["insecticide-3","Crop spray bottle"],["chilli","Chilli powder pack"]],[["soya","Soya chunks pack"],["detergent-2","Detergent pouch"],["soya-2","Soya chunks pouch"],["memo","Printed memo"],["atm-receipt","ATM receipt"],["cattle-feed","Cattle feed bag"],["bath-soap","Bath soap box"],["sachet","Shampoo pouch"],["foundation-2","Cosmetic box"],["lipstick-3","Lipstick box"],["pharmacy-2","Pharmacy bag"],["cosmetic-4","Foundation box"],["ice-cup","Ice cream cup"],["chips-2","Chips packet"],["digestive-tonic","Tonic box"],["cough-syrup","Cough syrup box"],["cough-syrup-2","Cough syrup bottle"],["hair-oil","Hair oil bottle"],["fungicide","Crop spray bottle"]]];
+const boxes=S.map(P=>{const d=document.createElement('div');d.className='box';
+d.innerHTML='<div class="run">'+P.map(([n,c])=>`<figure><img data-src="img/${n}.jpg" alt="Illustration of an ad: ${c}, sample brand"><figcaption>${c}</figcaption></figure>`).join('')+'</div><button type="button" class="pv" aria-label="Previous picture">‹</button><button type="button" class="nx" aria-label="Next picture">›</button>';
+$('slider').append(d);const o={i:0,hold:false};
+o.go=n=>{o.i=(n+P.length)%P.length;for(const s of [-1,0,1]){const m=d.firstChild.children[(o.i+s+P.length)%P.length].firstChild;if(!m.src)m.src=m.dataset.src}d.firstChild.style.transform=`translateX(-${o.i*100}%)`;[...d.firstChild.children].forEach((f,j)=>f.setAttribute('aria-hidden',j!==o.i))};
+d.querySelector('.pv').onclick=()=>o.go(o.i-1);d.querySelector('.nx').onclick=()=>o.go(o.i+1);
+d.onpointerenter=()=>o.hold=true;d.onpointerleave=()=>o.hold=false;
+let x=0;d.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
+d.addEventListener('touchend',e=>{const m=e.changedTouches[0].clientX-x;if(Math.abs(m)>40)o.go(o.i+(m<0?1:-1))});
+o.go(0);return o});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>boxes.forEach(o=>{if(!o.hold)o.go(o.i+1)}),4000);
+</script>
+</body>
+</html>

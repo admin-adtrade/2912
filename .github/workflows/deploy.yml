@@ -1,0 +1,19 @@
+name: Update adtrade.in
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect website files
+        run: mkdir site && cp -r index.html img site/
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: b09890d1f426dcf38ef533258ecdd773
+          command: pages deploy site --project-name=adtrade --branch=main

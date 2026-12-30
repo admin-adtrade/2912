@@ -80,10 +80,11 @@ header .en{font:800 200px/1 system-ui,sans-serif}
 <label class="agree"><input type="checkbox" id="agree" required> <span>I agree to the <a href="#privacy" data-open="privacy">Privacy Policy</a> and <a href="#terms" data-open="terms">Terms</a>, and to adtrade.in using my details to contact me.</span></label>
 <p style="margin-top:16px"><button class="btn" type="submit">Send</button></p>
 </form>
+<p id="said" aria-live="polite" role="status"></p>
 <div id="out" hidden>
 <label for="msg">Your message</label><textarea id="msg" readonly></textarea>
-<p style="margin-top:12px"><button class="btn alt" id="cp" type="button">Copy message</button> <a class="btn" id="ml">Open email again</a></p>
-<p id="said" aria-live="polite"></p>
+<p style="margin-top:12px"><button class="btn alt" id="cp" type="button">Copy message</button> <a class="btn" id="ml">Open email</a></p>
+
 </div>
 </div>
 </div>
@@ -101,9 +102,9 @@ dialog h3{margin-top:16px;font-size:17px}
 <dialog id="privacy" aria-labelledby="ph">
 <h2 id="ph">Privacy Policy</h2>
 <p><small>Last updated: 30 December 2026</small></p>
-<h3>What we collect</h3><p>Your name, mobile number, email, company or brand, city, product category, number of packs, and any note you write. You send these to us by email.</p><p>We also count website visits with Cloudflare Web Analytics, such as pages viewed, country and device type. It does not use cookies.</p>
+<h3>What we collect</h3><p>Your name, mobile number, email, company or brand, city, product category, number of packs, and any note you write. You send these to us with the form on this website, or by email.</p><p>We also count website visits with Cloudflare Web Analytics, such as pages viewed, country and device type. It does not use cookies.</p>
 <h3>Why we use it</h3><p>To contact you about joining our network and to plan a campaign you ask about. We do not sell your details.</p>
-<h3>Who sees it</h3><p>Our team and the service providers that run our email and website. We share your details with a brand or advertiser only after you agree. We may disclose them if the law requires it.</p>
+<h3>Who sees it</h3><p>Our team and the service providers that run our email, website and form delivery (Web3Forms sends the form details to our email). We share your details with a brand or advertiser only after you agree. We may disclose them if the law requires it.</p>
 <h3>How long we keep it</h3><p>Only as long as needed for your request and any campaign, or as the law requires.</p>
 <h3>Your choices</h3><p>Email support@adtrade.in to see, correct or delete your details, or to withdraw your consent. We will reply to requests and complaints. You may also complain to the Data Protection Board of India, as the data protection law provides.</p>
 <h3>Children</h3><p>This service is for people aged 18 or older.</p>
@@ -132,8 +133,16 @@ document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()
 $('f').onsubmit=e=>{e.preventDefault();const who=brand?'Packaging brand':'Advertiser';
 $('msg').value=`Hello adtrade.in,\n\nI want to join your network.\n\nType: ${who}\nName: ${$('nm').value}\nMobile: ${$('mob').value}\nCompany: ${$('co').value}\nEmail: ${$('em').value}\nCity: ${$('ci').value}\nProduct category: ${$('ca').value}\n${$('nl').textContent}: ${$('n').value}\nNote: ${$('note').value}\n`;
 $('ml').href='mailto:support@adtrade.in?subject='+encodeURIComponent('Network request: '+$('co').value)+'&body='+encodeURIComponent($('msg').value);
-$('out').hidden=false;$('ml').click()};
-$('ml').onclick=()=>{$('said').textContent='Press Send in your email app. Our team will contact you shortly after we receive it. If no email app opened, copy the message and email it to support@adtrade.in.'};
+send(who)};
+async function send(who){const b=$('f').querySelector('[type=submit],button:not([type])'),s=$('said');
+b.disabled=true;b.textContent='Sending…';s.textContent='';$('out').hidden=true;
+const stop=new AbortController(),t=setTimeout(()=>stop.abort(),15000);
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'19d22479-9b5c-4c44-bdc1-98699a6d39f9',subject:'Network request: '+$('co').value,from_name:'adtrade.in website',replyto:$('em').value,email:$('em').value,Type:who,Name:$('nm').value,Mobile:$('mob').value,Company:$('co').value,City:$('ci').value,'Product category':$('ca').value,[$('nl').textContent]:$('n').value,Note:$('note').value,Consent:'Agreed to the Privacy Policy and Terms'})});
+const j=await r.json();if(!r.ok||!j.success)throw 0;
+$('f').reset();s.textContent='Thank you. We received your details. Our team will contact you shortly.'}
+catch{$('out').hidden=false;s.textContent='Sorry, we could not send your details. Please email them to support@adtrade.in using the buttons below.'}
+finally{clearTimeout(t);b.disabled=false;b.textContent='Send'}}
+$('ml').onclick=()=>{$('said').textContent='Press Send in your email app. If no email app opened, copy the message and email it to support@adtrade.in.'};
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('said').textContent='Copied. Paste it into an email to support@adtrade.in.'}catch{$('msg').select();$('said').textContent='Select the text above and copy it.'}};
 const S=[[["biscuit","Biscuit pack"],["milk","Milk pouch"],["parcel","Delivery parcel"],["passbook","Bank passbook"],["toll","Toll receipt"],["noodles","Noodles box"],["atta","Flour pack"],["water","Water bottle"],["conditioner","Conditioner bottle"],["compact","Compact powder box"],["chips","Chips packet"],["lipstick","Lipstick box"],["cosmetic-3","Foundation box"],["ice-cream","Ice cream tub"],["salt","Salt pack"],["sanitizer","Hand sanitizer"],["insecticide","Crop spray bottle"],["panch-phoron","Spice pouch"],["hand-wash","Hand wash bottle"],["ors-2","ORS sachet"]],[["snack","Snack packet"],["detergent","Detergent pack"],["pharmacy","Pharmacy bag"],["debit-card","Debit card"],["bread","Bread pack"],["bus-ticket","Bus ticket"],["detergent-3","Detergent bag"],["energy-can","Energy drink can"],["foundation","Foundation box"],["water-2","Water bottle"],["lipstick-2","Lipstick box"],["shampoo-2","Shampoo refill pouch"],["parcel-2","Delivery parcel"],["cola","Cold drink bottle"],["masala","Masala pouch"],["ors","ORS sachet"],["haldi","Turmeric pouch"],["insecticide-2","Crop spray can"],["baby-powder","Baby powder box"]],[["tea","Tea packet"],["grocery-bag","Grocery delivery bag"],["cheque-book","Cheque book"],["train-ticket","Train ticket"],["report-envelope","Test report envelope"],["fuel-receipt","Fuel receipt"],["tea-cup","Tea cup sleeve"],["seeds","Seed packet"],["shampoo","Shampoo bottle"],["energy-can-2","Energy drink can"],["shopping-bag","Shopping bag"],["palette","Eyeshadow palette"],["energy-can-3","Energy drink can"],["crop-tonic","Crop tonic bottle"],["cone","Ice cream cone"],["lozenges","Lozenge pouch"],["garam-masala","Garam masala pouch"],["insecticide-3","Crop spray bottle"],["chilli","Chilli powder pack"]],[["soya","Soya chunks pack"],["detergent-2","Detergent pouch"],["soya-2","Soya chunks pouch"],["memo","Printed memo"],["atm-receipt","ATM receipt"],["cattle-feed","Cattle feed bag"],["bath-soap","Bath soap box"],["sachet","Shampoo pouch"],["foundation-2","Cosmetic box"],["lipstick-3","Lipstick box"],["pharmacy-2","Pharmacy bag"],["cosmetic-4","Foundation box"],["ice-cup","Ice cream cup"],["chips-2","Chips packet"],["digestive-tonic","Tonic box"],["cough-syrup","Cough syrup box"],["cough-syrup-2","Cough syrup bottle"],["hair-oil","Hair oil bottle"],["fungicide","Crop spray bottle"]]];
 const boxes=S.map(P=>{const d=document.createElement('div');d.className='box';

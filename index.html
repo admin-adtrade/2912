@@ -32,7 +32,7 @@ small{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #slider .run img{cursor:zoom-in}
 #zoom{position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;border-radius:0;background:#000;overflow:hidden}
-#zv{width:100%;height:100%;overflow:auto;display:flex}
+#zv{box-sizing:border-box;width:100%;height:100%;padding:64px 0;overflow:auto;display:flex}@media(max-height:500px){#zv{padding:0 64px}}
 #zp{margin:auto;width:100%;height:100%;object-fit:contain;flex:none;cursor:zoom-in}
 #zv.in #zp{width:auto;height:80%;max-width:none;object-fit:fill;cursor:zoom-out}
 @media(min-width:601px){#zv.in #zp{height:160%}}
@@ -166,7 +166,7 @@ d.addEventListener('touchend',e=>{const m=e.changedTouches[0].clientX-x;if(Math.
 o.go(0);
 d.firstChild.addEventListener('click',e=>{const m=e.target.closest('img');if(m)zoom(m)});return o});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>boxes.forEach(o=>{if(!o.hold&&!$('zoom').open)o.go(o.i+1)}),4000);
-function zoom(m){const z=$('zoom'),v=$('zv'),p=$('zp');p.src=m.src||m.dataset.src;p.alt=m.alt;v.classList.add('in');z.showModal();centre()}
+function zoom(m){const z=$('zoom'),v=$('zv'),p=$('zp');p.src=m.src||m.dataset.src;p.alt=m.alt;v.classList.remove('in');z.showModal();v.scrollTo(0,0)}
 function centre(){const v=$('zv'),go=()=>{v.scrollLeft=(v.scrollWidth-v.clientWidth)/2;v.scrollTop=(v.scrollHeight-v.clientHeight)/2};$('zp').decode().then(go,go)}
 $('zp').onclick=()=>{if($('zv').classList.toggle('in'))centre()};$('zx').onclick=()=>$('zoom').close();$('zoom').addEventListener('close',()=>boxes.forEach(o=>o.hold=false));
 </script>

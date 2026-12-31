@@ -68,7 +68,6 @@ header .brand{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1
 .box .pv{left:8px}.box .nx{right:8px}
 @media(max-width:600px){#slider{grid-template-columns:1fr;grid-auto-rows:auto;gap:10px;padding:10px}.run img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9}.run figcaption{position:static;padding:6px 8px}.box button{top:calc((100% - 34px)/2);width:32px;height:32px}.box .pv{left:6px}.box .nx{right:6px}.acts{display:flex;width:100%}.acts a{flex:1;text-align:center;justify-content:center}}
 </style>
-<h2 class="shead">Sample ad placements</h2>
 <main id="slider" aria-label="Examples of ads on packaging"></main>
 
 <style>
@@ -110,15 +109,13 @@ dialog{width:min(640px,92vw);max-height:85vh;border:0;border-radius:14px;padding
 dialog::backdrop{background:rgba(15,36,61,.6)}
 dialog h3{margin-top:16px;font-size:17px}
 </style>
-<style>.shead{display:none}
+<style>body #slider .box button{top:50%!important}
 @media(min-width:601px) and (orientation:landscape){
 body{background:#F4F6F9}
 header .w{max-width:1200px;margin:0 auto;padding:14px 24px;align-items:center!important}
 header .brand{width:330px;column-gap:12px}header .brand svg.mk{width:52px;height:57px}header .en svg{height:38px}header h1 svg{height:15px}
 header .side{flex-direction:row;align-items:center;gap:24px}header .mail{font-size:15px}header .btn{font-size:14px;padding:10px 18px;border-radius:6px}
-.shead{display:block;width:100%;max-width:1200px;margin:0 auto;padding:28px 24px 0;font-size:22px;font-weight:700;color:#0F243D}
-.shead::after{content:"";display:block;width:48px;height:3px;margin-top:8px;background:#3ECF8E}
-body #slider{max-width:1200px;margin:0 auto;padding:20px 24px 40px;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:24px;align-content:start}
+body #slider{max-width:1200px;margin:0 auto;padding:24px 24px 40px;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:24px;align-content:start}
 #slider .box{border:1px solid #E1E6ED;border-radius:8px;box-shadow:0 2px 10px rgba(15,36,61,.07)}
 #slider .run img{position:static;display:block;width:100%;height:auto;aspect-ratio:1100/619;object-fit:contain;background:#EEF1F5}
 #slider .run figcaption{position:static;text-align:left;padding:14px 18px;font-size:15px;color:#0F243D;border-top:1px solid #E1E6ED}
@@ -173,7 +170,7 @@ $('ml').onclick=()=>{$('said').textContent='Press Send in your email app. If no 
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('said').textContent='Copied. Paste it into an email to support@adtrade.in.'}catch{$('msg').select();$('said').textContent='Select the text above and copy it.'}};
 const S=[[["biscuit","Biscuit pack"],["milk","Milk pouch"],["parcel","Delivery parcel"],["passbook","Bank passbook"],["toll","Toll receipt"],["noodles","Noodles box"],["atta","Flour pack"],["water","Water bottle"],["conditioner","Conditioner bottle"],["compact","Compact powder box"],["chips","Chips packet"],["lipstick","Lipstick box"],["cosmetic-3","Foundation box"],["ice-cream","Ice cream tub"],["salt","Salt pack"],["sanitizer","Hand sanitizer"],["insecticide","Crop spray bottle"],["panch-phoron","Spice pouch"],["hand-wash","Hand wash bottle"],["ors-2","ORS sachet"]],[["snack","Snack packet"],["detergent","Detergent pack"],["pharmacy","Pharmacy bag"],["debit-card","Debit card"],["bread","Bread pack"],["bus-ticket","Bus ticket"],["detergent-3","Detergent bag"],["energy-can","Energy drink can"],["foundation","Foundation box"],["water-2","Water bottle"],["lipstick-2","Lipstick box"],["shampoo-2","Shampoo refill pouch"],["parcel-2","Delivery parcel"],["cola","Cold drink bottle"],["masala","Masala pouch"],["ors","ORS sachet"],["haldi","Turmeric pouch"],["insecticide-2","Crop spray can"],["baby-powder","Baby powder box"]],[["tea","Tea packet"],["grocery-bag","Grocery delivery bag"],["cheque-book","Cheque book"],["train-ticket","Train ticket"],["report-envelope","Test report envelope"],["fuel-receipt","Fuel receipt"],["tea-cup","Tea cup sleeve"],["seeds","Seed packet"],["shampoo","Shampoo bottle"],["energy-can-2","Energy drink can"],["shopping-bag","Shopping bag"],["palette","Eyeshadow palette"],["energy-can-3","Energy drink can"],["crop-tonic","Crop tonic bottle"],["cone","Ice cream cone"],["lozenges","Lozenge pouch"],["garam-masala","Garam masala pouch"],["insecticide-3","Crop spray bottle"],["chilli","Chilli powder pack"]],[["soya","Soya chunks pack"],["detergent-2","Detergent pouch"],["soya-2","Soya chunks pouch"],["memo","Printed memo"],["atm-receipt","ATM receipt"],["cattle-feed","Cattle feed bag"],["bath-soap","Bath soap box"],["sachet","Shampoo pouch"],["foundation-2","Cosmetic box"],["lipstick-3","Lipstick box"],["pharmacy-2","Pharmacy bag"],["cosmetic-4","Foundation box"],["ice-cup","Ice cream cup"],["chips-2","Chips packet"],["digestive-tonic","Tonic box"],["cough-syrup","Cough syrup box"],["cough-syrup-2","Cough syrup bottle"],["hair-oil","Hair oil bottle"],["fungicide","Crop spray bottle"]]];
 const boxes=S.map(P=>{const d=document.createElement('div');d.className='box';
-d.innerHTML='<div class="run">'+P.map(([n,c])=>`<figure><img data-src="img/${n}.jpg" alt="Illustration of an ad: ${c}, sample brand"><figcaption>${c}</figcaption></figure>`).join('')+'</div><button type="button" class="pv" aria-label="Previous picture">‹</button><button type="button" class="nx" aria-label="Next picture">›</button>';
+d.innerHTML='<div class="run">'+P.map(([n,c])=>`<figure><img data-src="img/${n}.jpg" alt="Illustration of an ad: ${c}, sample brand"></figure>`).join('')+'</div><button type="button" class="pv" aria-label="Previous picture">‹</button><button type="button" class="nx" aria-label="Next picture">›</button>';
 $('slider').append(d);const o={i:0,hold:false};
 o.go=n=>{o.i=(n+P.length)%P.length;for(const s of [-1,0,1]){const m=d.firstChild.children[(o.i+s+P.length)%P.length].firstChild;if(!m.src)m.src=m.dataset.src}d.firstChild.style.transform=`translateX(-${o.i*100}%)`;[...d.firstChild.children].forEach((f,j)=>f.setAttribute('aria-hidden',j!==o.i))};
 d.querySelector('.pv').onclick=()=>o.go(o.i-1);d.querySelector('.nx').onclick=()=>o.go(o.i+1);

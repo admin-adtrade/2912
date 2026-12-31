@@ -68,6 +68,7 @@ header .brand{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1
 .box .pv{left:8px}.box .nx{right:8px}
 @media(max-width:600px){#slider{grid-template-columns:1fr;grid-auto-rows:auto;gap:10px;padding:10px}.run img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9}.run figcaption{position:static;padding:6px 8px}.box button{top:calc((100% - 34px)/2);width:32px;height:32px}.box .pv{left:6px}.box .nx{right:6px}.acts{display:flex;width:100%}.acts a{flex:1;text-align:center;justify-content:center}}
 </style>
+<h2 class="shead">Sample ad placements</h2>
 <main id="slider" aria-label="Examples of ads on packaging"></main>
 
 <style>
@@ -109,6 +110,21 @@ dialog{width:min(640px,92vw);max-height:85vh;border:0;border-radius:14px;padding
 dialog::backdrop{background:rgba(15,36,61,.6)}
 dialog h3{margin-top:16px;font-size:17px}
 </style>
+<style>.shead{display:none}
+@media(min-width:601px) and (orientation:landscape){
+body{background:#F4F6F9}
+header .w{max-width:1200px;margin:0 auto;padding:14px 24px;align-items:center!important}
+header .brand{width:330px;column-gap:12px}header .brand svg.mk{width:52px;height:57px}header .en svg{height:38px}header h1 svg{height:15px}
+header .side{flex-direction:row;align-items:center;gap:24px}header .mail{font-size:15px}header .btn{font-size:14px;padding:10px 18px;border-radius:6px}
+.shead{display:block;width:100%;max-width:1200px;margin:0 auto;padding:28px 24px 0;font-size:22px;font-weight:700;color:#0F243D}
+.shead::after{content:"";display:block;width:48px;height:3px;margin-top:8px;background:#3ECF8E}
+body #slider{max-width:1200px;margin:0 auto;padding:20px 24px 40px;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:24px;align-content:start}
+#slider .box{border:1px solid #E1E6ED;border-radius:8px;box-shadow:0 2px 10px rgba(15,36,61,.07)}
+#slider .run img{position:static;display:block;width:100%;height:auto;aspect-ratio:1100/619;object-fit:contain;background:#EEF1F5}
+#slider .run figcaption{position:static;text-align:left;padding:14px 18px;font-size:15px;color:#0F243D;border-top:1px solid #E1E6ED}
+#slider .box button{top:calc((100% - 52px)/2);background:rgba(255,255,255,.92);color:#0F243D;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+footer .w{max-width:1200px;padding-left:24px;padding-right:24px}
+}</style>
 <dialog id="zoom" aria-label="Zoomed picture"><div id="zv"><img id="zp" alt=""></div><button type="button" id="zx" aria-label="Close picture">×</button></dialog>
 <dialog id="privacy" aria-labelledby="ph">
 <h2 id="ph">Privacy Policy</h2>

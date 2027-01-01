@@ -68,6 +68,40 @@ header .brand{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1
 .box .pv{left:8px}.box .nx{right:8px}
 @media(max-width:600px){#slider{grid-template-columns:1fr;grid-auto-rows:auto;gap:10px;padding:10px}.run img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9}.run figcaption{position:static;padding:6px 8px}.box button{top:calc((100% - 34px)/2);width:32px;height:32px}.box .pv{left:6px}.box .nx{right:6px}.acts{display:flex;width:100%}.acts a{flex:1;text-align:center;justify-content:center}}
 </style>
+<style>
+.info{width:100%;max-width:1200px;margin:0 auto;padding:36px 24px 0;text-align:center;color:#0F243D}
+.info h2{font-size:min(30px,3.4vw);margin:0 0 24px;color:#0F243D}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:left}
+.who>div{background:#fff;border:1px solid #E1E6ED;border-top:4px solid #3ECF8E;border-radius:8px;padding:22px 24px;box-shadow:0 2px 10px rgba(15,36,61,.07)}
+.who h3{margin:0 0 6px}.who ul{list-style:none;margin:10px 0 0;padding:0;color:#4B5A6E}.who li{position:relative;padding:5px 0 5px 26px}.who li::before{content:"\2713";position:absolute;left:0;color:#0E7A4F;font-weight:700}
+.info h3.hw{margin:32px 0 14px;font-size:20px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.steps li{background:#fff;border:1px solid #E1E6ED;border-radius:8px;padding:16px 10px;font-weight:600}
+.steps b{display:flex;width:36px;height:36px;margin:0 auto 8px;align-items:center;justify-content:center;border-radius:50%;background:#0F243D;color:#3ECF8E}
+.who input,.who label{display:none}
+@media(max-width:600px){
+body{display:flex;flex-direction:column}header{order:-1}.info{display:contents}
+.info h2{margin:0;padding:14px 6px 10px;font-size:3.75vw;white-space:nowrap;text-align:center}
+body #slider{order:1;display:flex;flex:none;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:0 10px 6px;scrollbar-width:none}
+body #slider .box{flex:0 0 87%;aspect-ratio:16/9;height:auto;scroll-snap-align:center}
+.who{order:2;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:12px 10px 0}
+.who input{display:block;position:absolute;opacity:0;width:1px;height:1px}
+.who label{display:block;padding:11px 4px;text-align:center;font-weight:700;font-size:14px;background:#E6EBF1;color:#4B5A6E}
+.who label[for=ta]{border-radius:8px 0 0 0}.who label[for=tb]{border-radius:0 8px 0 0}
+#ta:checked~label[for=ta],#tb:checked~label[for=tb]{background:#0F243D;color:#fff}
+#ta:focus-visible~label[for=ta],#tb:focus-visible~label[for=tb]{outline:2px solid #3ECF8E}
+.who>div{display:none;grid-column:1/-1;border-top:3px solid #3ECF8E;border-radius:0 0 8px 8px;padding:8px 14px}
+#ta:checked~.ca,#tb:checked~.cb{display:block}.who>div h3{display:none}.who ul{margin:0;font-size:14px}.who li{padding:4px 0 4px 22px}
+.info h3.hw{order:3;margin:16px 0 8px;font-size:16px;text-align:center}
+.steps{order:3;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 10px 16px;text-align:center}
+.steps li{padding:8px 3px;font-size:11px;line-height:1.3}.steps b{width:26px;height:26px;margin-bottom:5px}
+footer{order:4}
+}
+</style>
+<div class="info"><h2>We place your ads on the packaging of other brands.</h2>
+<div class="who"><input type="radio" name="who" id="ta" checked><input type="radio" name="who" id="tb"><label for="ta">For advertisers</label><label for="tb">For packaging brands</label><div class="ca"><h3>For advertisers</h3><ul><li>Your ad goes into the buyer’s hand, not just on a screen.</li><li>People cannot skip or block an ad printed on a pack.</li><li>The pack stays at home, so your ad can be seen again.</li><li>Choose the product category that matches your buyers.</li><li>Check and approve the design before printing.</li></ul></div><div class="cb"><h3>For packaging brands</h3><ul><li>Earn extra income from packs you already ship.</li><li>Choose which advertisers can appear on your pack.</li><li>No competitor ads on your products.</li><li>Your brand name and design stay the main focus.</li><li>Give your buyers extra value with discounts.</li></ul></div></div>
+<h3 class="hw">How it works</h3>
+<ol class="steps"><li><b>1</b>Share your ad and choose brands</li><li><b>2</b>Brand approves ad and price</li><li><b>3</b>Printing and dispatch</li></ol></div>
 <main id="slider" aria-label="Examples of ads on packaging"></main>
 
 <style>
@@ -100,7 +134,7 @@ header .brand{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1
 </div>
 </section>
 
-<footer style="background:#0F243D;padding:22px 0"><div class="w" style="color:#fff;font-size:14px">© 2026 <span class="lg">ad<em>trade</em>.in</span>. All rights reserved. · <a href="#privacy" data-open="privacy">Privacy Policy</a> · <a href="#terms" data-open="terms">Terms</a></div></footer>
+<footer style="background:#0F243D;padding:22px 0"><div class="w" style="color:#fff;font-size:14px">© 2027 <span class="lg">ad<em>trade</em>.in</span>. All rights reserved. · <a href="#privacy" data-open="privacy">Privacy Policy</a> · <a href="#terms" data-open="terms">Terms</a></div></footer>
 
 <style>
 .agree{display:flex;gap:8px;align-items:flex-start;font-weight:400}.agree input{width:auto;margin-top:4px}.agree a{color:var(--ink)}
